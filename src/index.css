@@ -1,0 +1,18 @@
+@import url(https://fonts.googleapis.com/css2);
+
+/* Reseteo global para eliminar los bordes blancos del navegador */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background-color: #0d0d0d; /* Le ponemos el mismo fondo oscuro para que combine */
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+*{
+  font-family: 'Roboto' , sans-serif;
+}
