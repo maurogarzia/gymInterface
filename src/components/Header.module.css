@@ -1,0 +1,69 @@
+.containerPrincipal{ 
+    position: absolute;
+    background-color: rgba(26, 22, 22, 0.6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    color: white;
+    box-sizing: border-box;
+    z-index: 999;
+
+}
+
+.logo{
+    width: auto;
+    display: block;
+}
+
+.item{
+    font-family: sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex !important;
+    flex-direction: row !important; 
+    gap: 30px;                      
+    align-items: center;
+    margin-left: auto;              
+    margin-right: auto;
+}
+
+.item p {
+color: #ffffff;
+    margin: 0;
+    padding: 5px 10px;
+    display: inline-block; 
+    transition: color 0.2s ease;
+}
+
+.item {
+    position: relative;     /* Permite posicionar la línea justo debajo de cada palabra */
+    text-decoration: none;  /* Quita el subrayado estático por defecto */
+    color: #ffffff;
+    cursor: pointer;
+    padding-bottom: 5px;    /* Separa la línea de las letras para que no se pegue */
+}
+
+/* Diseña la línea individual para cada palabra (invisible al principio) */
+.item::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;            /* Ocupa exactamente el ancho de la palabra actual */
+    height: 1px;            /* Grosor de la línea */
+    background-color:#ff4500;; /* Color de la línea */
+    
+    /* Animación: empieza oculta (escala 0) */
+    transform: scaleX(0);
+    transform-origin: bottom left; /* Hace que la línea se dibuje de izquierda a derecha */
+    transition: transform 0.25s ease-out; /* Velocidad de la animación */
+}
+
+/* Activa la línea SOLO en la palabra sobre la que está el cursor */
+.item:hover::after {
+    transform: scaleX(1);   /* Muestra la línea al 100% de la palabra */
+}
+.item:hover {
+    color: #ff4500;
+}
